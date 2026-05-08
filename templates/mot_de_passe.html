@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Mot de passe — SecureCorp{% endblock %}
+{% block content %}
+<div class="steps">
+  <div class="step done">1. Énigme ✓</div>
+  <div class="step active">2. Mot de passe</div>
+  <div class="step waiting">3. Document</div>
+</div>
+<div class="card">
+  <h1>🔑 Bravo ! Maintenant trouvez le mot de passe</h1>
+  <p style="color:#9ca3af;margin-bottom:1.5rem;font-size:.9rem">
+    Vous avez résolu l'énigme. Le mot de passe secret vous permettra d'accéder au document confidentiel.
+    Il se cache quelque part sur ce site...
+  </p>
+  {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Mot de passe secret</label>
+    <input type="password" name="password" placeholder="••••••••••••" required>
+    <button type="submit" class="btn">Accéder au document →</button>
+  </form>
+</div>
+{% endblock %}

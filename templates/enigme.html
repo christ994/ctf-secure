@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Énigme — SecureCorp{% endblock %}
+{% block content %}
+<div class="steps">
+  <div class="step active">1. Énigme</div>
+  <div class="step waiting">2. Mot de passe</div>
+  <div class="step waiting">3. Document</div>
+</div>
+<div class="card">
+  <h1>🧩 Résolvez l'énigme</h1>
+  <div class="enigme-box">
+    "Plus je sèche, plus je suis mouillée.<br>
+    On m'utilise chaque jour<br>
+    mais on ne me boit jamais.<br>
+    Qui suis-je ?"
+  </div>
+  {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Votre réponse</label>
+    <input type="text" name="reponse" placeholder="Tapez votre réponse..." autocomplete="off" required>
+    <button type="submit" class="btn">Valider →</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Connexion — SecureCorp{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>// CONNEXION</h2>
+  <p class="muted">Entrez vos identifiants pour accéder au portail.</p>
+  {% if error %}<div class="alert-error">{{ error }}</div>{% endif %}
+  <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Identifiant</label>
+    <input type="text" name="username" placeholder="username" required autocomplete="off">
+    <label>Mot de passe</label>
+    <input type="password" name="password" placeholder="••••••••" required>
+    <br>
+    <button type="submit" class="btn">Connexion →</button>
+  </form>
+</div>
+{% endblock %}
